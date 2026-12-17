@@ -216,7 +216,7 @@ with st.sidebar:
     allergies = st.multiselect(
         "Select Allergy Triggers",
         ["Penicillin / Amoxicillin", "NSAIDs (Aspirin / Ibuprofen)", "Sulfa Drugs", "Statins"],
-    default=["Penicillin / Amoxicillin"]
+        default=["Penicillin / Amoxicillin"]
 )
 if weights_loaded:
 st.success("✅ Multimodal GNN + ClinicalBERT Weights Active")
@@ -243,6 +243,7 @@ default_meds = [
 num_meds = st.slider("Number of Prescribed Medications", min_value=5, max_value=9, value=6)
 prescriptions = []
 drug_names = list(DRUG_DB.keys())
+freq_options = [1, 2, 3]
 cols = st.columns(3)
 for i in range(num_meds):
 with cols[i % 3]:
@@ -263,7 +264,7 @@ key=f"dose_{i}"
 )
 freq = st.selectbox(
 "Times / Day",
-,
+freq_options,
 index=def_freq - 1,
 key=f"freq_{i}"
 )
@@ -428,6 +429,3 @@ data=report_text,
 file_name=f"{patient_name}_Polypharmacy_Report.txt"
 )
 
-<FollowUp>
-Once you commit both files (`requirements.txt` and `app.py`) to your GitHub repo alongside `polypharmacy_multimodal.pt`, head over to [Streamlit Community Cloud](https://share.streamlit.io/) to deploy—let me know if it launches smoothly!
-</FollowUp>
